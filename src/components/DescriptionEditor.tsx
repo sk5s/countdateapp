@@ -94,7 +94,7 @@ export default function DescriptionEditor({
               <IonIcon icon={informationCircle}></IonIcon>{" "}
             </IonButton>
             <IonPopover trigger="click-trigger-description" triggerAction="click">
-              <IonContent class="ion-padding">{t("c.editor.tips")}</IonContent>
+              <IonContent className="ion-padding">{t("c.editor.tips")}</IonContent>
             </IonPopover>
 
             <IonButton

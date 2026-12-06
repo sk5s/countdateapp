@@ -136,7 +136,7 @@ export default function EventDetailModal({
                 <IonIcon icon={shareSocial} />
               </IonButton>
               <IonPopover trigger="share-trigger" triggerAction="click">
-                <IonContent class="ion-padding">
+                <IonContent className="ion-padding">
                   {t("c.editor.shareDescription")}
                   <QRCodeSVG
                     size={172}

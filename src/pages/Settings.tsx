@@ -34,7 +34,7 @@ import { trigger } from "../lib/Events";
 import AccentColorSelectModal from "../components/AccentColorSelectModal";
 import TextColorSelectModal from "../components/TextColorSelectModal";
 import "./Settings.css";
-import { useHistory } from "react-router";
+import { useIonRouter } from "@ionic/react";
 import LocalizeBackButton from "../components/LocalizeBackButton";
 import LanguageSelectModal from "../components/LanguageSelectModal";
 import { Device } from "@capacitor/device";
@@ -51,7 +51,7 @@ const Settings: React.FC<{ accent: string; setView: any }> = ({
   const [devChecked, setDevChecked] = useState<boolean>(false);
   const [extendChecked, setExtendChecked] = useState<boolean>(false);
   const [relativeChecked, setRelativeChecked] = useState<boolean>(false);
-  const history = useHistory();
+  const router = useIonRouter();
 
   const getDevMode = async () => {
     const { value } = await Storage.get({ key: key.dev });
@@ -165,7 +165,7 @@ const Settings: React.FC<{ accent: string; setView: any }> = ({
     await Storage.remove({
       key: key.firstTime,
     });
-    history.push("/home");
+    router.push("/home");
     setTimeout(() => {
       trigger("countdate_first:change");
     }, 500);

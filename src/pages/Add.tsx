@@ -18,7 +18,8 @@ import {
 } from "@ionic/react";
 import { Preferences } from "@capacitor/preferences";
 import { useEffect, useState } from "react";
-import { useHistory, useLocation } from "react-router";
+import { useLocation } from "react-router-dom";
+import { useIonRouter } from "@ionic/react";
 import { v4 as uuid } from "uuid";
 import { formatDateISO } from "../lib/DateFormat";
 
@@ -40,7 +41,7 @@ const Add: React.FC<{ accent: string }> = ({ accent }) => {
   const [titleText, setTitleText] = useState<string | number>("");
   const [years,setYears] = useState(2);
   const [presentToast] = useIonToast();
-  const history = useHistory();
+  const router = useIonRouter();
   const location = useLocation()
   let countdate_events_data = [];
   const add_new_countdate_item = async (newItem: {
@@ -60,7 +61,7 @@ const Add: React.FC<{ accent: string }> = ({ accent }) => {
       event_name: newItem.event_name,
       date: newItem.date,
     });
-    history.push("/home");
+    router.push("/home");
     let content = JSON.stringify(countdate_events_data);
     await Preferences.set({
       key: key.data,
@@ -150,7 +151,7 @@ const Add: React.FC<{ accent: string }> = ({ accent }) => {
                   <IonIcon icon={informationCircle}></IonIcon>{" "}
                 </IonButton>
                 <IonPopover trigger="click-trigger" triggerAction="click" className="wide-popover-300">
-                  <IonContent class="ion-padding">
+                  <IonContent className="ion-padding">
                     {t("p.add.tips")}
                     <br/>
                     {t("p.add.extend")}

@@ -12,7 +12,6 @@ import {
   IonContent,
   IonHeader,
   IonIcon,
-  IonImg,
   IonLabel,
   IonModal,
   IonText,
@@ -21,8 +20,6 @@ import {
 } from "@ionic/react";
 import { useTranslation } from "react-i18next";
 import { informationCircle, link } from "ionicons/icons";
-
-// TODO: Update screenshots
 
 export default function AppTour({
   modal,
@@ -38,7 +35,7 @@ export default function AppTour({
     return "assets/tour/" + (num + 1).toString() + ".jpg";
   };
   return (
-    <IonModal isOpen={modal}>
+    <IonModal isOpen={modal} onDidDismiss={() => setModal(false)}>
       <IonHeader>
         <IonToolbar>
           <IonTitle>{t("c.tour.title")}</IonTitle>
@@ -72,7 +69,7 @@ export default function AppTour({
                       {t("c.tour.step_" + (i + 1).toString())}
                     </h1>
                   </IonText>
-                  <IonImg src={imgPath(i)}></IonImg>
+                  <img src={imgPath(i)} alt="" loading="lazy" decoding="async" />
                 </SwiperSlide>
               );
             }
