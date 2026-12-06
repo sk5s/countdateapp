@@ -15,7 +15,8 @@ import {
 } from "@ionic/react";
 import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
-import { useHistory, useLocation } from "react-router";
+import { useLocation } from "react-router-dom";
+import { useIonRouter } from "@ionic/react";
 import { isPlatform } from "@ionic/core";
 import {
   informationCircleSharp,
@@ -29,7 +30,7 @@ import { appendLocalTimezone } from "../lib/Countdate";
 export default function Share({ accent }) {
   const { t } = useTranslation();
   const location = useLocation();
-  const history = useHistory();
+  const router = useIonRouter();
   const [event, setEvent] = useState({ title: "", date: "", dateRaw: "" });
 
   useEffect(() => {
@@ -61,7 +62,7 @@ export default function Share({ accent }) {
             <IonButton
               color={accent}
               onClick={() => {
-                history.push("/settings");
+                router.push("/settings");
               }}
             >
               <IonIcon icon={settingsSharp} />
@@ -69,7 +70,7 @@ export default function Share({ accent }) {
             <IonButton
               color={accent}
               onClick={() => {
-                history.push("/about");
+                router.push("/about");
               }}
             >
               <IonIcon icon={informationCircleSharp} />
